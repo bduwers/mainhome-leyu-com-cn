@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bduwers.github.io/mainhome-leyu-com-cn/sitemap.xml
