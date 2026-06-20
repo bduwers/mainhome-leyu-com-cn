@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taptap点点 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f4f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1a1e2b;
+            line-height: 1.7;
+            padding: 2rem 1.25rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-wrapper {
+            max-width: 1080px;
+            width: 100%;
+        }
+
+        /* header / hero 区域 */
+        .hero {
+            text-align: center;
+            padding: 2.8rem 1rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #10141e;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .subhead {
+            font-size: 1.05rem;
+            color: #4b5266;
+            max-width: 600px;
+            margin: 0 auto 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 0.95rem;
+            color: #697086;
+            border-bottom: 1px solid #d7dce3;
+            padding-bottom: 1.8rem;
+            margin-top: 0.3rem;
+        }
+
+        /* 卡片网格 — 目录感布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.6rem 1.5rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: #1f263b;
+            border-left: 4px solid #b0bccf;
+            padding-left: 0.7rem;
+        }
+
+        .card p,
+        .card li {
+            color: #2d3348;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.5rem;
+        }
+
+        .card ul li {
+            padding: 0.3rem 0 0.3rem 1.2rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0.2rem;
+            color: #7d879b;
+            font-weight: bold;
+        }
+
+        /* 提示区 + 相关信息区 (合并成双列) */
+        .info-duo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .info-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.5rem 1.5rem 1.6rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-box h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4a536b;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed #d0d7e2;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-box .tip-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .info-box .tip-content span {
+            background: #f0f3f8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #2f3a52;
+            align-self: flex-start;
+        }
+
+        .info-box a {
+            color: #1f3a6b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b5c4db;
+            transition: border-color 0.15s;
+        }
+
+        .info-box a:hover {
+            border-bottom-color: #1f3a6b;
+        }
+
+        /* FAQ 摘要区 */
+        .faq-slim {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.5rem 1.8rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-slim h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f263b;
+        }
+
+        .faq-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #1d243b;
+        }
+
+        .faq-a {
+            color: #404a62;
+            margin-top: 0.15rem;
+            font-size: 0.92rem;
+        }
+
+        /* 显式链接句子区 (自然嵌入) */
+        .mention-line {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.2rem 1.8rem;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.01);
+            margin-bottom: 1.8rem;
+            font-size: 0.98rem;
+            color: #232a3f;
+        }
+
+        .mention-line a {
+            color: #1f3a6b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b5c4db;
+        }
+
+        .mention-line a:hover {
+            border-bottom-color: #1f3a6b;
+        }
+
+        /* footer */
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b758b;
+            border-top: 1px solid #d7dce3;
+            padding-top: 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .info-duo {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card,
+            .info-box,
+            .faq-slim,
+            .mention-line {
+                padding-left: 1.2rem;
+                padding-right: 1.2rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- hero 区 -->
+        <div class="hero">
+            <h1>taptap点点</h1>
+            <p class="subhead">日常问题 · 知识碎片 · 轻量入口</p>
+            <p class="tagline">围绕关键词展开的目录式信息页，方便你快速找到感兴趣的主题。</p>
+        </div>
+
+        <!-- 卡片网格：介绍 / 特点 / 场景 -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>从关键词开始</h3>
+                <p>“taptap点点” 关联的内容偏重轻知识、工具提示与实用索引。无论是操作技巧还是常见概念，这里都做了分类整理，方便顺着线索深入。</p>
+            </div>
+            <div class="card">
+                <h3>特点与调性</h3>
+                <ul>
+                    <li>条目式结构，减少阅读负担</li>
+                    <li>侧重方向：提示、相关参考、简短说明</li>
+                    <li>不追求大而全，更关注触手可及</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>适用场景</h3>
+                <ul>
+                    <li>想快速了解某个主题的背景</li>
+                    <li>需要找到进一步索引的起点</li>
+                    <li>日常随手查阅，不 overload</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 提示区 + 相关信息区 (双列) -->
+        <div class="info-duo">
+            <div class="info-box">
+                <h4>📌 提示区</h4>
+                <div class="tip-content">
+                    <p>本页内容由关键词“taptap点点”延伸，所有板块均保持轻量。如果你在查找特定内容，不妨先浏览下方FAQ或卡片索引。</p>
+                    <span>建议搭配浏览器书签使用</span>
+                    <p>部分条目可能包含链接到主站 <a href="https://root-taptap.com">taptap点点</a> 的延伸资料，可作参考。</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <h4>📋 相关信息</h4>
+                <div class="tip-content">
+                    <p>站点资源围绕实用场景组织，持续收录零散但有用的知识点。当前版本偏向“知识库入口”形态，目录感更强。</p>
+                    <p>如果你恰好对 <a href="https://root-taptap.com">taptap点点</a> 涉及的方向感兴趣，这里可以作为第一站。</p>
+                    <p style="font-size:0.88rem; color:#586179;">更新频率：不定期 · 内容方向保持不变</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要区 -->
+        <div class="faq-slim">
+            <h4>❓ 常见问题摘要</h4>
+            <div class="faq-item">
+                <div class="faq-q">“taptap点点” 具体指什么？</div>
+                <div class="faq-a">一个轻量信息索引的代号，围绕特定关键词整理简短说明、提示和相关链接。不涉及具体产品，更像一个知识卡片集合。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">如何快速找到需要的内容？</div>
+                <div class="faq-a">从上方的卡片区域开始，每个卡片对应一个主题侧面。提示区与相关信息区也提供了补充线索。你也可以直接前往 <a href="https://root-taptap.com" style="border-bottom:1px solid #b5c4db; text-decoration:none; color:#1f3a6b;">taptap点点</a> 浏览更多页面结构。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">内容会频繁变化吗？</div>
+                <div class="faq-a">本页结构相对稳定，但具体条目会随主题方向微调。适合当作一个常驻入口，而非一次性页面。</div>
+            </div>
+        </div>
+
+        <!-- 自然嵌入 a 标签的句子 （不包含“进入、点击、访问”等词） -->
+        <div class="mention-line">
+            <p>如果你对“taptap点点”这个关键词感兴趣，可以在 <a href="https://root-taptap.com">taptap点点</a> 找到更多类似结构的页面，目录分类、提示和相关信息都会一并呈现。</p>
+        </div>
+
+        <!-- footer -->
+        <div class="footer-note">
+            <p>索引页 · 关键词 / taptap点点 · 内容方向：知识库入口</p>
+        </div>
+    </div>
+</body>
+</html>
